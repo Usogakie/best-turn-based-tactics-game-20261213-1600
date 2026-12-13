@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline Tactics — Hold the Last Steam Line</title>
+<meta name="description" content="A turn-based tactics campaign: 6 maps, 5 named heroes, 6 enemy kinds, burning peat, and one boiler to defend.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e05a10'/%3E%3Ccircle cx='16' cy='18' r='7' fill='%23ffb35c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>EMBERLINE TACTICS</h1>
+        <p>Hold the last steam line across the burning peat.</p>
+      </div>
+    </div>
+    <div id="top-stats" aria-live="polite"></div>
+    <nav id="top-actions">
+      <button id="btn-help" type="button">? Help</button>
+      <button id="btn-sound" type="button">Sound: On</button>
+      <button id="btn-campaign" type="button">Campaign Map</button>
+      <button id="btn-endturn" type="button" class="primary">End Turn ⏎</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <div id="objective-bar">
+        <div>
+          <strong id="objective-title">The Emberline</strong>
+          <span id="objective-text">Choose a map to begin.</span>
+        </div>
+        <div id="phase-banner">PLAYER PHASE</div>
+      </div>
+      <canvas id="board" width="768" height="576" tabindex="0"
+        aria-label="Tactics grid. Arrow keys or WASD move the cursor, Enter selects, Tab cycles heroes, Space ends the turn."></canvas>
+      <div id="board-hint">Click a hero, then a blue tile to move. Red tiles are attack range. Keys: WASD/arrows cursor · Enter select · Tab next hero · Space end turn · Esc cancel.</div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="unit-panel">
+        <h2 id="unit-name">No unit selected</h2>
+        <div id="unit-sub">Select a hero or inspect an enemy.</div>
+        <div id="unit-hpbar"><div id="unit-hpfill"></div><span id="unit-hptext"></span></div>
+        <div id="unit-stats"></div>
+        <div id="unit-ability"></div>
+        <div id="action-row"></div>
+      </section>
+
+      <section class="panel" id="forecast-panel" hidden>
+        <h2>Combat Forecast</h2>
+        <div id="forecast-body"></div>
+        <div class="row">
+          <button id="btn-confirm-attack" type="button" class="primary">Strike!</button>
+          <button id="btn-cancel-attack" type="button">Back</button>
+        </div>
+      </section>
+
+      <section class="panel" id="roster-panel">
+        <h2>Turn Order — Emberline Company</h2>
+        <ol id="roster"></ol>
+      </section>
+
+      <section class="panel" id="log-panel">
+        <h2>Battle Log</h2>
+        <div id="log" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="overlay" hidden>
+  <div id="overlay-card" role="dialog" aria-modal="true">
+    <div id="overlay-body"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
